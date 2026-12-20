@@ -1,0 +1,5 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+UE=${UE:-$HOME/code/github.com/UnrealEngine/UnrealEngine/Engine}
+"$UE/Build/BatchFiles/Linux/Build.sh" Scan2Editor Linux Development -Project="$PWD/Scan2.uproject" -NoHotReloadFromIDE

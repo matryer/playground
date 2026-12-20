@@ -1,0 +1,423 @@
+* {
+  box-sizing: border-box;
+  touch-action: none;
+  user-select: none;
+}
+:root {
+  --lime: #cbfa58;
+  --bg: #101818ed;
+  --line: 1px solid #d3e6db42;
+  --pad: clamp(12px, 2.2vw, 32px);
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #101818;
+  color: white;
+  font:
+    15px Arial,
+    sans-serif;
+}
+#world {
+  position: fixed;
+  inset: 0;
+  cursor: crosshair;
+}
+header,
+nav,
+footer,
+aside,
+#status,
+#camera {
+  position: fixed;
+}
+header,
+nav,
+footer,
+#roster,
+#action,
+.brand,
+button,
+aside div {
+  display: flex;
+  align-items: center;
+}
+header,
+nav {
+  top: max(var(--pad), env(safe-area-inset-top));
+}
+header,
+footer {
+  left: max(var(--pad), env(safe-area-inset-left));
+}
+nav,
+aside,
+footer {
+  right: max(var(--pad), env(safe-area-inset-right));
+}
+header,
+nav,
+aside,
+button,
+dialog,
+#status {
+  background: var(--bg);
+  border: var(--line);
+  border-radius: 8px;
+  box-shadow: 0 5px 18px #0004;
+}
+header {
+  padding: 14px 20px;
+  gap: 21px;
+}
+.brand {
+  font-weight: 1000;
+  font-size: 26px;
+  letter-spacing: -1px;
+  font-style: italic;
+  gap: 2px;
+}
+.brand span,
+small,
+svg {
+  color: var(--lime);
+}
+svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+.brand svg {
+  width: 39px;
+  height: 39px;
+  margin-right: 8px;
+  stroke-width: 2.5;
+}
+section {
+  border-left: var(--line);
+  padding-left: 20px;
+}
+small,
+time,
+#status,
+#percent {
+  font: bold 11px monospace;
+  letter-spacing: 1.4px;
+}
+strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 17px;
+}
+button {
+  color: white;
+  justify-content: center;
+  font: bold 14px Arial;
+  letter-spacing: 1px;
+  cursor: pointer;
+  height: 46px;
+  min-width: 44px;
+  gap: 8px;
+}
+button:hover {
+  border-color: var(--lime);
+  filter: brightness(1.15);
+}
+button:active {
+  transform: scale(0.96);
+}
+button svg {
+  color: inherit;
+}
+nav button {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  border-left: var(--line);
+  box-shadow: none;
+  font-size: 19px;
+}
+time {
+  font-size: 15px;
+  padding: 0 16px;
+}
+time:before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lime);
+  margin-right: 10px;
+  vertical-align: 2px;
+}
+footer {
+  bottom: max(var(--pad), env(safe-area-inset-bottom));
+  justify-content: space-between;
+  align-items: end;
+  pointer-events: none;
+}
+button,
+aside {
+  pointer-events: auto;
+}
+#roster,
+#action {
+  gap: 8px;
+}
+#roster button {
+  position: relative;
+  width: clamp(76px, 7.1vw, 108px);
+  height: clamp(100px, 9vw, 134px);
+  overflow: hidden;
+  display: block;
+  padding: 0;
+  text-align: left;
+  background-image:
+    linear-gradient(transparent 40%, #080f10 94%), url(team.jpg);
+  background-size:
+    100% 100%,
+    200% 200%;
+  background-position: center, var(--pos);
+  border: 2px solid #ffffff66;
+}
+#roster button.active,
+#all.active {
+  border-color: var(--lime);
+  color: var(--lime);
+  box-shadow:
+    0 0 0 1px #151913,
+    0 0 16px #bbff3226;
+}
+em {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  padding: 2px 5px;
+  font: bold 12px monospace;
+  background: #111b;
+  border-radius: 3px;
+}
+.active em {
+  color: #111;
+  background: var(--lime);
+}
+#roster span {
+  position: absolute;
+  left: 8px;
+  bottom: 14px;
+  font-size: 13px;
+}
+#roster i {
+  position: absolute;
+  bottom: 6px;
+  left: 8px;
+  height: 3px;
+  background: var(--lime);
+}
+#roster b {
+  position: absolute;
+  right: 5px;
+  top: 6px;
+  font: 11px monospace;
+  background: #111b;
+}
+#action button {
+  height: 60px;
+  padding: 0 17px;
+}
+#action #scan,
+#resume {
+  background: var(--lime);
+  color: #131d11;
+  font-size: 18px;
+  font-weight: 900;
+  padding: 0 28px;
+}
+#scan svg {
+  width: 31px;
+  height: 31px;
+}
+aside {
+  width: 176px;
+  bottom: calc(var(--pad) + 80px);
+  padding: 8px;
+}
+aside div {
+  justify-content: space-between;
+  padding: 2px 2px 8px;
+}
+aside small {
+  color: #d5dfd9;
+}
+#mini {
+  display: block;
+  width: 100%;
+  cursor: pointer;
+  border-radius: 3px;
+}
+#camera {
+  display: grid;
+  gap: 5px;
+  right: calc(var(--pad) + 185px);
+  bottom: calc(var(--pad) + 80px);
+}
+#camera button {
+  font-size: 22px;
+  width: 40px;
+  height: 40px;
+  min-width: 0;
+}
+#status {
+  left: 50%;
+  top: 16%;
+  transform: translateX(-50%);
+  padding: 12px 16px;
+  max-width: 90%;
+  text-align: center;
+  color: var(--lime);
+  letter-spacing: 0.6px;
+  font-size: 13px;
+  pointer-events: none;
+}
+dialog {
+  max-width: min(440px, 94vw);
+  color: white;
+  padding: 26px;
+  max-height: 90dvh;
+  touch-action: pan-y;
+}
+dialog * {
+  touch-action: pan-y;
+}
+dialog::backdrop {
+  background: #041013aa;
+  backdrop-filter: blur(5px);
+}
+dialog button {
+  width: 100%;
+  margin-top: 14px;
+}
+p {
+  color: #d7dfdb;
+  line-height: 1.45;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 760px), (max-height: 530px) {
+  header {
+    padding: 10px;
+    gap: 10px;
+  }
+  .brand {
+    font-size: 17px;
+  }
+  .brand svg {
+    width: 24px;
+    margin-right: 2px;
+    height: 24px;
+  }
+  section {
+    padding-left: 9px;
+  }
+  strong {
+    font-size: 13px;
+    margin: 0;
+  }
+  section small {
+    display: none;
+  }
+  nav button {
+    min-width: 37px;
+    height: 38px;
+  }
+  time {
+    font-size: 11px;
+    padding: 0 8px;
+  }
+  time:before {
+    display: none;
+  }
+  #roster button {
+    width: 64px;
+    height: 82px;
+  }
+  #roster span {
+    font-size: 10px;
+    left: 5px;
+  }
+  #roster,
+  #action {
+    gap: 5px;
+  }
+  #action button,
+  #action #scan {
+    height: 45px;
+    font-size: 13px;
+    padding: 0 12px;
+  }
+  aside {
+    width: 110px;
+    padding: 5px;
+    bottom: 78px;
+  }
+  aside small,
+  #percent {
+    font-size: 9px;
+    letter-spacing: 0.5px;
+  }
+  #camera {
+    bottom: 78px;
+    right: 134px;
+  }
+  #camera button {
+    width: 36px;
+    height: 36px;
+  }
+  #status {
+    top: 20%;
+    width: max-content;
+    font-size: 11px;
+  }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+  }
+  #roster button {
+    width: 24%;
+    height: clamp(76px, 22vw, 108px);
+    flex: 1;
+  }
+  #action button {
+    flex: 1;
+  }
+  #action #scan {
+    flex: 2;
+  }
+  aside,
+  #camera {
+    bottom: calc(93px + clamp(76px, 22vw, 108px) + env(safe-area-inset-bottom));
+  }
+  #camera {
+    left: 12px;
+    right: auto;
+  }
+  #status {
+    top: 14%;
+  }
+}
+@media (max-width: 400px) {
+  time,
+  .brand svg {
+    display: none;
+  }
+  header {
+    max-width: calc(100vw - 108px);
+  }
+}
