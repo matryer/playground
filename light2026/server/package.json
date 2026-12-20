@@ -1,0 +1,23 @@
+{
+  "name": "light2026-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev --port 8788",
+    "build": "vite build && node scripts/patch-worker.mjs",
+    "deploy": "npm run build && wrangler deploy",
+    "check": "svelte-check --threshold error",
+    "test": "node --test src/lib/sim.test.mjs"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-cloudflare": "^7.2.10",
+    "@sveltejs/kit": "^2.70.4",
+    "@sveltejs/vite-plugin-svelte": "^5.1.1",
+    "svelte": "^5.62.0",
+    "svelte-check": "^4.8.1",
+    "typescript": "^5.9.0",
+    "vite": "^6.4.0",
+    "wrangler": "^4.176.0"
+  }
+}

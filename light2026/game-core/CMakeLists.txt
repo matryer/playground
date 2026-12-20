@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(light2026-core CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+add_executable(light_tests tests.cpp)
+target_include_directories(light_tests PRIVATE .)
+enable_testing()
+add_test(NAME light_tests COMMAND light_tests)

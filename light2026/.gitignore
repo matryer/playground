@@ -1,0 +1,15 @@
+node_modules/
+.svelte-kit/
+.cloudflare/
+build/
+game-core/build/
+unity/Library/
+unity/Temp/
+unity/Logs/
+unity/UserSettings/
+unity/*.csproj
+unity/*.sln
+unity/Build/
+web/unity/
+.DS_Store
+.wrangler/
