@@ -31,8 +31,13 @@ public class NetworkClient : MonoBehaviour
     public void SendInput(float x, float y, int action)
     {
         if (ws != null && ws.State == WebSocketState.Open)
-            ws.Send($"{{\"t\":\"input\",\"x\":{x.ToString(System.Globalization.CultureInfo.InvariantCulture)},\"y\":{y.ToString(System.Globalization.CultureInfo.InvariantCulture)},\"action\":{action}}}");
+            ws.Send(System.Text.Encoding.UTF8.GetBytes($"{{\"t\":\"input\",\"x\":{x.ToString(System.Globalization.CultureInfo.InvariantCulture)},\"y\":{y.ToString(System.Globalization.CultureInfo.InvariantCulture)},\"action\":{action}}}"));
     }
-    async void Update() { if (ws != null) await ws.DispatchMessageQueue(); }
+    void Update()
+    {
+#if !UNITY_WEBGL || UNITY_EDITOR
+        if (ws != null) ws.DispatchMessageQueue(); // exists in the non-WebGL-player branch of NativeWebSocket
+#endif
+    }
     void OnDestroy() => ws?.Close();
 }

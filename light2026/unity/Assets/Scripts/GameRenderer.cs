@@ -21,6 +21,8 @@ public class GameRenderer : MonoBehaviour
 
     void Start() => client.OnState += Render;
 
+    static int Cnt(JToken t) => t is JArray a ? a.Count : 0;
+
     static Vector3 P(JToken t) => new Vector3((float)t["x"], 0.1f, (float)t["y"]); // top-down: world Y -> scene Z
 
     GameObject[] Pool(int count, string name, Material mat, float size, ref GameObject[] current)
@@ -46,7 +48,7 @@ public class GameRenderer : MonoBehaviour
         var s = JObject.Parse(json);
         if (s["t"]?.ToString() != "state") return;
 
-        players = Pool(s["players"]?.Count ?? 0, "player", brass, 0.8f, ref players);
+        players = Pool(Cnt(s["players"]), "player", brass, 0.8f, ref players);
         foreach (var p in s["players"])
         {
             var go = players[(int)p["id"]];
@@ -55,7 +57,7 @@ public class GameRenderer : MonoBehaviour
             go.SetActive(p["alive"].Value<bool>());
         }
 
-        mirrors = Pool(s["mirrors"]?.Count ?? 0, "mirror", brass, 1.2f, ref mirrors);
+        mirrors = Pool(Cnt(s["mirrors"]), "mirror", brass, 1.2f, ref mirrors);
         foreach (var m in s["mirrors"])
         {
             var go = mirrors[(int)m["id"]];
@@ -64,7 +66,7 @@ public class GameRenderer : MonoBehaviour
             go.transform.localScale = new Vector3(1.2f, 0.08f, 0.12f);
         }
 
-        rocks = Pool(s["rocks"]?.Count ?? 0, "rock", rockMat, 1f, ref rocks);
+        rocks = Pool(Cnt(s["rocks"]), "rock", rockMat, 1f, ref rocks);
         foreach (var r in s["rocks"])
         {
             var go = rocks[(int)r["id"]];
@@ -73,7 +75,7 @@ public class GameRenderer : MonoBehaviour
             go.GetComponent<Renderer>().material = r["melted"].Value<bool>() ? iron : rockMat;
         }
 
-        bases = Pool(s["bases"]?.Count ?? 0, "base", iron, 1f, ref bases);
+        bases = Pool(Cnt(s["bases"]), "base", iron, 1f, ref bases);
         foreach (var b in s["bases"])
         {
             var go = bases[(int)b["id"]];
@@ -82,10 +84,10 @@ public class GameRenderer : MonoBehaviour
             go.GetComponent<Renderer>().material = (int)b["team"] == 0 ? teamRed : teamBlue;
         }
 
-        if (beams.Length != (s["beams"]?.Count ?? 0))
+        if (beams.Length != (Cnt(s["beams"])))
         {
             foreach (var old in beams) if (old) Destroy(old.gameObject);
-            beams = new LineRenderer[s["beams"]?.Count ?? 0];
+            beams = new LineRenderer[Cnt(s["beams"])];
             for (int i = 0; i < beams.Length; ++i)
             {
                 var go = new GameObject($"beam{i}");

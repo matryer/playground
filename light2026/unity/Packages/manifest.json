@@ -2,10 +2,8 @@
   "dependencies": {
     "com.unity.render-pipelines.universal": "17.3.0",
     "com.unity.inputsystem": "1.14.0",
-    "com.unity.modules.webgl": "1.0.0",
-    "com.unity.modules.websocket": "1.0.0",
     "com.unity.nuget.newtonsoft-json": "3.2.1",
-    "com.github.endel.nativewebsocket": "https://github.com/endel/NativeWebSocket.git#upm"
+    "com.endel.nativewebsocket": "https://github.com/endel/NativeWebSocket.git#upm"
   },
   "scopedRegistries": []
 }

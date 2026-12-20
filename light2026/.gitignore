@@ -13,3 +13,4 @@ unity/Build/
 web/unity/
 .DS_Store
 .wrangler/
+unity-build.log
